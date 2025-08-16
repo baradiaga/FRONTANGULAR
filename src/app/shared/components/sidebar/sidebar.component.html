@@ -1,0 +1,51 @@
+<ng-container *ngIf="role">
+  <div class="main-menu">
+    <!-- Affichage dynamique unifié pour tous les rôles -->
+    <ng-container *ngFor="let item of filteredSidebarItems; let i = index">
+      <button 
+        (click)="toggleSubMenu(item.id)" 
+        class="menu-item"
+        [class.active]="activeMenu === item.id">
+        <i *ngIf="item.icon" class="icon" [class]="'icon-' + item.icon"></i>
+        {{ item.label }}
+        <i *ngIf="item.children && item.children.length > 0" 
+           class="arrow" 
+           [class.expanded]="activeMenu === item.id">▼</i>
+      </button>
+      
+      <div *ngIf="activeMenu === item.id && item.children && item.children.length > 0" 
+           class="submenu">
+        <button 
+          *ngFor="let child of item.children" 
+          [routerLink]="child.route"
+          [queryParams]="child.queryParams"
+          class="submenu-item"
+          routerLinkActive="active-submenu">
+          {{ child.label }}
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- Indicateur de permissions personnalisées (optionnel, pour debug) -->
+    <div *ngIf="hasCustomPermissions()" class="custom-permissions-indicator">
+      <small>⚙️ Permissions personnalisées</small>
+    </div>
+
+    <!-- Informations de debug (à supprimer en production) -->
+    <div class="debug-info" *ngIf="false">
+      <small>
+        Rôle: {{ role }} | 
+        Menus: {{ getTotalMenuItems() }} | 
+        Sous-menus: {{ getTotalSubMenuItems() }}
+      </small>
+      <button (click)="debugPermissions()" class="debug-btn">Debug</button>
+    </div>
+  </div>
+</ng-container>
+
+<!-- Message si aucun menu n'est disponible -->
+<div *ngIf="role && filteredSidebarItems.length === 0" class="no-menu-message">
+  <p>Aucun menu disponible pour votre rôle.</p>
+  <p>Contactez l'administrateur pour obtenir des permissions.</p>
+</div>
+

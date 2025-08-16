@@ -1,0 +1,133 @@
+<ng-container *ngIf="role">
+<div class="main-menu">
+  <!-- Visible pour tous -->
+  <button (click)="toggleSubMenu(1)">Paramétrage</button>
+  <div *ngIf="activeMenu === 1" class="submenu">
+    <button routerLink="/Profilutilisateur">Profil utilisateur</button>
+    <button routerLink="/Modificationmotdepass">Modifier mot de passe</button>
+    <button routerLink="/Modificationprofil">Modifier profil</button>
+  </div>
+
+ <!-- Étudiant -->
+<ng-container *ngIf="role === 'ETUDIANT'">
+   <button (click)="toggleSubMenu(2)">Gestion des remediation</button>
+    <div *ngIf="activeMenu === 2" class="submenu">
+      <button routerLink="/matieres">Matières</button>
+      <button routerLink="/score">Test de connaissance</button>
+      <button routerLink="/resultats">Résultats</button>
+    </div>
+
+    <button (click)="toggleSubMenu(3)">Gestion des parcours</button>
+    <div *ngIf="activeMenu === 3" class="submenu">
+<a routerLink="/admin/gestion-parcours"  class="submenu-link">Parcours mixtes</a>
+<a routerLink="/admin/gestion-parcours"  class="submenu-link">Parcours recommandés</a>
+<a routerLink="/admin/gestion-parcours"  class="submenu-link">Parcours choisis</a>
+    </div>
+  <button (click)="toggleSubMenu(4)">Apprentissage asynchrone</button>
+  <div *ngIf="activeMenu === 4" class="submenu">
+    <button routerLink="/sequence">Séquences</button>
+    <button routerLink="/activites">Activités</button>
+    <button routerLink="/evaluation">Évaluations</button>
+  </div>
+</ng-container>
+
+<!-- Admin -->
+<ng-container *ngIf="role === 'ADMIN'">
+    <button (click)="toggleSubMenu(2)">Gestion des utilisateurs</button>
+    <div *ngIf="activeMenu === 2" class="submenu">
+      
+      <button routerLink="/admin/roles">Gestion Des rôles</button>
+      <button routerLink="/admin/permission">permissions</button>
+      <button routerLink="/admin/utilisateur"> Gestion utilisateur </button>
+    </div> 
+    <!-- celui ci est correcte le reste c'est des exemple-->
+    <button (click)="toggleSubMenu(3)">Gestion des fonctionnalites</button>
+    <div *ngIf="activeMenu === 3" class="submenu">
+      
+      <button routerLink="/admin/fonctionnalites">ajouter fonctionnalite</button>
+      <button routerLink="/admin/attribution-fonctionnalite">Attribuer une fonctionnalité</button>
+      <button routerLink="/admin/attribution-fonctionnalite">Liste des fonctionnalités</button>
+     
+    </div>
+    <!-- la gestion des fonctionnalite s'arrete ici -->
+     <button (click)="toggleSubMenu(4)">Gestion des formations</button>
+    <div *ngIf="activeMenu === 4" class="submenu">
+      
+      <button routerLink="/admin/fonctionnalites">ajouter fonctionnalite</button>
+      <button routerLink="/admin/attribution-fonctionnalite">Attribuer une fonctionnalité</button>
+      <button routerLink="/admin/attribution-fonctionnalite">Liste des fonctionnalités</button>
+     
+    </div>
+     <button (click)="toggleSubMenu(5)">Gestion des maquettes</button>
+    <div *ngIf="activeMenu === 5" class="submenu">
+      <button routerLink="/admin/gestion-unites">unite d'enseignement </button>
+      <button routerLink="/admin/gestion-element-constitutif">Eléments constitutifs</button>
+      <button routerLink="/admin/parametrage-chapitre">parametrage des chapitres</button>
+      <button routerLink="/admin/matieres">Structure des matieres</button>
+      <button routerLink="/admin/chapitres"> syllabus</button>
+      
+     
+    </div>
+     <button (click)="toggleSubMenu(6)">Gestion des inscriptions aux classes</button>
+    <div *ngIf="activeMenu === 6" class="submenu">
+      
+      <button routerLink="/admin/fonctionnalites">x</button>
+      <button routerLink="/admin/gestion-des-inscriptions">inscriptions aux classes</button>
+      <button routerLink="/admin/gestion-des-inscriptions">r</button>
+     
+    </div>
+     <button (click)="toggleSubMenu(7)">Gestion des équivalences</button>
+    <div *ngIf="activeMenu === 7" class="submenu">
+      
+      <button routerLink="/admin/fonctionnalites">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+     
+    </div>
+     <button (click)="toggleSubMenu(8)"> Gestion des parcours</button>
+<div *ngIf="activeMenu === 8" class="submenu">
+  
+  <button routerLink="/admin/parcours" >Parcours recommandés</button>
+  <button routerLink="/admin/parcours" >Parcours choisis</button>
+  <button routerLink="['/admin/parcours']" >Parcours mixtes</button>
+</div>
+
+     <button (click)="toggleSubMenu(9)">Gestion des ressources pédagogiques</button>
+    <div *ngIf="activeMenu === 9" class="submenu">
+      
+      <button routerLink="/admin/fonctionnalites">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+     
+    </div>
+    <button (click)="toggleSubMenu(10)">Gestion des échelles de connaissances</button>
+    <div *ngIf="activeMenu === 10" class="submenu">
+      
+      <button routerLink="/admin/echelle-connaissance">Echelles de connaissances </button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+     
+    </div>
+    <button (click)="toggleSubMenu(11)"> Gestion des catégories</button>
+    <div *ngIf="activeMenu === 11" class="submenu">
+      
+      <button routerLink="/admin/categorie">catégories</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+     
+    </div>
+    <button (click)="toggleSubMenu(12)">Gestion des ressources pédagogiques</button>
+    <div *ngIf="activeMenu === 12" class="submenu">
+      
+      <button routerLink="/admin/fonctionnalites">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      <button routerLink="/admin/attribution-fonctionnalite">x</button>
+     
+    </div>
+  </ng-container>
+
+
+</div>
+</ng-container>
+
+

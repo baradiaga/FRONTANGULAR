@@ -1,0 +1,84 @@
+<div class="container">
+  <div class="header">
+    <h2 class="title">Liste des Unités d’Enseignement</h2>
+    <button class="btn btn-primary" (click)="afficherFormulaire = true">Créer une Unité</button>
+  </div>
+
+  <table *ngIf="uniteList.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Code</th>
+        <th>Crédit</th>
+        <th>Semestre</th>
+        <th>Responsable</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ue of uniteList; let i = index">
+        <td>{{ ue.nom }}</td>
+        <td>{{ ue.code }}</td>
+        <td>{{ ue.credit }}</td>
+        <td>{{ ue.semestre }}</td>
+        <td>{{ ue.responsable }}</td>
+        <td>
+          <button class="btn btn-warning" (click)="modifierUnite(i)">Modifier</button>
+          <button class="btn btn-danger" (click)="supprimerUnite(i)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <form *ngIf="afficherFormulaire" class="ue-form" (ngSubmit)="onSubmit()" #ueForm="ngForm">
+    <div class="form-group">
+      <label for="nom">Nom</label>
+      <input id="nom" type="text" [(ngModel)]="ue.nom" name="nom" required />
+    </div>
+
+    <div class="form-group">
+      <label for="code">Code</label>
+      <input id="code" type="text" [(ngModel)]="ue.code" name="code" required />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" [(ngModel)]="ue.description" name="description"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="credit">Crédit</label>
+      <input id="credit" type="number" [(ngModel)]="ue.credit" name="credit" required />
+    </div>
+
+    <div class="form-group">
+      <label for="semestre">Semestre</label>
+      <select id="semestre" [(ngModel)]="ue.semestre" name="semestre" required>
+        <option *ngFor="let s of [1,2,3,4,5,6]" [value]="s">Semestre {{ s }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="responsable">Responsable pédagogique</label>
+      <input id="responsable" type="text" [(ngModel)]="ue.responsable" name="responsable" />
+    </div>
+  
+    <div class="form-group">
+  <label for="objectifs">Objectifs</label>
+  <textarea
+  class="form-control"
+  rows="5"
+  [(ngModel)]="ue.objectifs"
+  name="objectifs"
+  placeholder="Saisir les objectifs pédagogiques ici...">
+</textarea>
+
+</div>
+
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="ueForm.invalid">Enregistrer</button>
+      <button type="button" class="btn btn-secondary" (click)="onReset()">Annuler</button>
+    </div>
+  </form>
+</div>

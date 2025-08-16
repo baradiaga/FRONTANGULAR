@@ -1,0 +1,237 @@
+/* Container général */
+.liste-modules {
+  max-width: 900px;
+  margin: 20px auto;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* Titres */
+.title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Boutons toggle */
+.toggle-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  padding: 8px 18px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.btn.primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn.primary:hover {
+  background-color: #0056b3;
+}
+
+.btn.secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn.secondary:hover {
+  background-color: #545b62;
+}
+
+.btn.small {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+
+.btn.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn.btn-danger:hover {
+  background-color: #a71d2a;
+}
+
+.btn.edit {
+  background-color: #ffc107;
+  color: #212529;
+  margin-right: 5px;
+}
+
+.btn.edit:hover {
+  background-color: #d39e00;
+}
+
+/* Formulaire */
+.form-container {
+  background: #f8f9fa;
+  padding: 20px 25px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  margin: 10px 0 20px 0;
+  border: 1.5px solid #ced4da;
+  border-radius: 4px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px #007bff;
+}
+
+.sous-modules-ajout {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* Liste des sous-modules temporaire */
+.list-sous-modules {
+  list-style-type: disc;
+  padding-left: 20px;
+  max-width: 400px;
+  margin-bottom: 15px;
+}
+
+.list-sous-modules li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+/* Liste modules */
+.module-item {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  padding: 15px 20px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Header du module: titre + boutons */
+.module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  user-select: none;
+}
+
+.module-header strong {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.module-header strong span {
+  font-size: 1.2rem;
+  user-select: none;
+  transition: transform 0.25s ease;
+}
+
+/* Rotation flèche quand ouvert */
+.module-header strong span.open {
+  transform: rotate(90deg);
+}
+
+/* Liste sous-modules */
+.sous-modules-list {
+  list-style-type: none;
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.sous-module-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.sous-module-item button {
+  margin-left: 10px;
+}
+
+/* Ajout sous-module */
+.ajout-sous-module {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Animation fade in */
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .toggle-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  .form-container {
+    max-width: 100%;
+    padding: 15px 15px;
+  }
+  
+  .module-item {
+    padding: 12px 15px;
+  }
+}

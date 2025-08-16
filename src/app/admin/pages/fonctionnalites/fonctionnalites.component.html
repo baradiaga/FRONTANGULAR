@@ -1,0 +1,101 @@
+<div class="toggle-buttons">
+  <button class="btn primary" (click)="toggleFormulaire()">
+    {{ afficherFormulaire
+      ? 'Fermer le formulaire'
+      : (modeEditionModule
+        ? (modeEditionSousModule ? 'Modifier un sous-module' : 'Modifier un module')
+        : 'Ajouter un module') }}
+  </button>
+
+  <button class="btn secondary" (click)="toggleListe()">
+    {{ afficherListe ? 'Masquer la liste' : 'Afficher la liste' }}
+  </button>
+</div>
+
+<!-- Formulaire -->
+<div *ngIf="afficherFormulaire" class="form-container">
+  <h2 class="title">
+    {{ modeEditionModule
+      ? (modeEditionSousModule ? 'Modifier un sous-module' : 'Modifier un module')
+      : 'Ajouter un module' }}
+  </h2>
+
+  <!-- Formulaire Module (ajout ou modif) -->
+  <div *ngIf="!modeEditionSousModule">
+    <input [(ngModel)]="nomModule" placeholder="Nom du module" class="input" />
+
+    <label>Ajouter des sous-modules :</label>
+    <div class="sous-modules-ajout">
+      <input
+        [(ngModel)]="nomSousModule"
+        placeholder="Nom du sous-module"
+        (keydown.enter)="ajouterSousModuleTemp(); $event.preventDefault()"
+        class="input"
+      />
+      <button class="btn small" (click)="ajouterSousModuleTemp()">Ajouter</button>
+    </div>
+
+    <ul *ngIf="nouveauxSousModules.length > 0" class="list-sous-modules">
+      <li *ngFor="let sf of nouveauxSousModules; let i = index">
+        {{ sf }}
+        <button class="btn small btn-danger" (click)="supprimerSousModuleTemp(i)">X</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Formulaire Sous-module (modification) -->
+  <div *ngIf="modeEditionSousModule">
+    <input [(ngModel)]="nomSousModule" placeholder="Nom du sous-module" class="input" />
+  </div>
+
+  <div class="form-actions">
+    <button
+      class="btn primary"
+      (click)="
+        modeEditionModule
+          ? modeEditionSousModule
+            ? enregistrerModificationSousModule()
+            : enregistrerModificationModule()
+          : ajouterModule()
+      "
+    >
+      {{ modeEditionModule ? 'Enregistrer' : 'Ajouter' }}
+    </button>
+    <button *ngIf="modeEditionModule" class="btn secondary" (click)="resetForm(); afficherFormulaire = false">
+      Annuler
+    </button>
+  </div>
+</div>
+
+<!-- Liste des modules et sous-modules -->
+<div *ngIf="afficherListe" class="liste-modules">
+  <h2 class="title">Liste des modules et sous-modules</h2>
+
+  <div *ngFor="let module of fonctionnalites; let i = index" class="module-item">
+    <div class="module-header" (click)="toggleModuleOuvert(i)" style="cursor: pointer;">
+      <strong>{{ module.module }}</strong>
+      <span>{{ estModuleOuvert(i) ? '▼' : '▶' }}</span>
+
+      <button class="btn" (click)="modifierModule(i); $event.stopPropagation()">✏️ Modifier</button>
+      <button class="btn btn-danger" (click)="supprimerModule(i); $event.stopPropagation()">🗑️ Supprimer</button>
+    </div>
+
+    <ul *ngIf="estModuleOuvert(i)" class="sous-modules-list fade-in">
+      <li *ngFor="let sous of module.subFeatures; let j = index" class="sous-module-item">
+        {{ sous }}
+        <button class="btn small" (click)="modifierSousModule(i, j)">✏️ Modifier</button>
+        <button class="btn small btn-danger" (click)="supprimerSousModule(i, j)">🗑️ Supprimer</button>
+      </li>
+    </ul>
+
+    <div *ngIf="estModuleOuvert(i)" class="ajout-sous-module">
+      <input
+        [(ngModel)]="nomSousModule"
+        placeholder="Ajouter un sous-module"
+        (keydown.enter)="ajouterSousModule(i)"
+        class="input"
+      />
+      <button class="btn small" (click)="ajouterSousModule(i)">Ajouter</button>
+    </div>
+  </div>
+</div>

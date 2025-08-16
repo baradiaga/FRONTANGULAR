@@ -1,0 +1,65 @@
+<div class="container mt-4">
+  <h3 class="mb-4 text-primary text-center">Liste des Matières et Chapitres</h3>
+
+  <!-- Sélecteur de matière -->
+  <div class="mb-3 text-center">
+    <label for="matiereSelect" class="form-label fw-bold">Sélectionner une matière :</label> <br>
+    <select id="matiereSelect" class="form-select w-auto d-inline-block"
+            [(ngModel)]="matiereSelectionnee">
+      <option value="" disabled selected>-- Choisir --</option>
+      <option *ngFor="let matiere of getMatieres()" [value]="matiere">
+        {{ matiere }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Tableau des chapitres -->
+  <table class="table table-bordered table-striped align-middle text-center" *ngIf="matiereSelectionnee">
+    <thead class="table-dark">
+      <tr>
+        <th>Matière</th>
+        <th>Chapitre</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let chapitre of chapitresParMatiere[matiereSelectionnee]; let i = index">
+        <tr>
+          <!-- Matière affichée une seule fois -->
+          <td *ngIf="i === 0" [attr.rowspan]="chapitresParMatiere[matiereSelectionnee].length"
+              class="align-middle fw-bold">
+            {{ matiereSelectionnee }}
+          </td>
+
+          <!-- Titre du chapitre -->
+          <td class="align-middle">{{ chapitre.titre }}</td>
+
+          <!-- Bouton unique -->
+          <td *ngIf="i === 0" [attr.rowspan]="chapitresParMatiere[matiereSelectionnee].length" class="align-middle">
+            <button class="btn btn-sm btn-outline-primary" (click)="toggleContenu(matiereSelectionnee)">
+              {{ isContenuVisible(matiereSelectionnee) ? 'Masquer structure' : 'Détail structure' }}
+            </button>
+          </td>
+        </tr>
+      </ng-container>
+
+      <!-- Structure détaillée -->
+      <tr *ngIf="isContenuVisible(matiereSelectionnee)">
+        <td colspan="3">
+          <h5 class="structure-title">Structure complète de {{ matiereSelectionnee }}</h5>
+
+          <div class="chapitre-card" *ngFor="let chapitre of chapitresParMatiere[matiereSelectionnee]">
+            <div class="chapitre-header">
+              📘 Chapitre : <span class="chapitre-title">{{ chapitre.titre }}</span>
+            </div>
+            <ul class="section-list">
+              <li *ngFor="let section of getSectionsUniques(chapitre.sections)">
+                Section : <strong>{{ section.titre || section.name || section.label || 'Sans titre' }}</strong>
+              </li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
