@@ -1,0 +1,52 @@
+<div class="toggle-buttons">
+  <button class="btn primary" (click)="afficherFormulaireUtilisateur = !afficherFormulaireUtilisateur">
+    {{ afficherFormulaireUtilisateur ? 'Fermer le formulaire' : 'Ajouter un utilisateur' }}
+  </button>
+
+  <button class="btn secondary" (click)="afficherListeUtilisateurs = !afficherListeUtilisateurs">
+    {{ afficherListeUtilisateurs ? 'Masquer la liste' : 'Lister les utilisateurs' }}
+  </button>
+</div>
+
+<!-- Formulaire d'ajout -->
+<div *ngIf="afficherFormulaireUtilisateur">
+  <h2 class="title">Ajouter un utilisateur</h2>
+
+  <div class="form-container">
+    <input [(ngModel)]="nouvelUtilisateur.nom" placeholder="Nom" class="input" />
+    <input [(ngModel)]="nouvelUtilisateur.prenom" placeholder="Prénom" class="input" />
+    <input [(ngModel)]="nouvelUtilisateur.email" placeholder="Email" class="input" type="email" />
+    <select [(ngModel)]="nouvelUtilisateur.role" class="input">
+      <option value="">-- Rôle --</option>
+      <option *ngFor="let role of rolesDisponibles" [value]="role">{{ role }}</option>
+    </select>
+    <input [(ngModel)]="nouvelUtilisateur.motDePasse" placeholder="Mot de passe" class="input" type="password" />
+    <button class="btn primary" (click)="ajouterUtilisateur()">Ajouter</button>
+  </div>
+</div>
+
+<!-- Liste des utilisateurs -->
+<div *ngIf="afficherListeUtilisateurs">
+  <h2 class="title">Utilisateurs existants</h2>
+
+  <table class="users-table">
+    <thead>
+      <tr>
+        <th>Nom</th><th>Prénom</th><th>Email</th><th>Rôle</th><th>Changer de rôle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of utilisateurs">
+        <td>{{ user.nom }}</td>
+        <td>{{ user.prenom }}</td>
+        <td>{{ user.email }}</td>
+        <td><strong>{{ user.role }}</strong></td>
+        <td>
+          <select [(ngModel)]="user.role" (change)="modifierRoleUtilisateur(user)">
+            <option *ngFor="let role of rolesDisponibles" [value]="role">{{ role }}</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

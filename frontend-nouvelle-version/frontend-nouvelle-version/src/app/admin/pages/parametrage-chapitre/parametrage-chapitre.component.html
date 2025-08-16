@@ -1,0 +1,77 @@
+<div class="container">
+  <h3>Paramétrage des Chapitres</h3>
+
+  <!-- Niveau -->
+  <div class="form-group mb-3">
+    <label for="niveau">Niveau de structuration :</label>
+    <select id="niveau" class="form-control" [(ngModel)]="niveau" (change)="majStructure()">
+      <option *ngFor="let n of [1, 2, 3, 4]" [ngValue]="n">Niveau {{ n }}</option>
+    </select>
+  </div>
+
+  <!-- Matière -->
+  <div class="form-group mb-3">
+    <label>Matière :</label>
+    <select [(ngModel)]="matiereSelectionnee" class="form-control">
+      <option *ngFor="let matiere of matieres" [value]="matiere">{{ matiere }}</option>
+    </select>
+  </div>
+
+  <!-- Titre du chapitre -->
+  <div class="form-group mb-3">
+    <label>Titre du chapitre :</label>
+    <input type="text" class="form-control" [(ngModel)]="titre" />
+  </div>
+
+  <!-- Objectif -->
+  
+
+  <!-- Sections -->
+  <div *ngFor="let section of sections; let i = index; trackBy: trackByIndex" class="mb-3">
+    <label>Titre de la section {{ i + 1 }} :</label>
+    <input type="text"
+           class="form-control"
+           [(ngModel)]="section.titre"
+           placeholder="Titre de la section {{ i + 1 }}">
+    <button class=" btn-success" (click)="supprimerSection(i)" *ngIf="sections.length > 1">X</button>
+  </div>
+
+  <button class=" btn-success" (click)="ajouterSection()">
+    Ajouter une section
+  </button> 
+
+  <button class="btn btn-success" (click)="enregistrerChapitre()">Enregistrer</button>
+
+  <button class="btn-success" (click)="toggleTableau()">
+    {{ afficherTableau ? 'Masquer' : 'Afficher' }} le tableau
+  </button>
+
+  <!-- Tableau récapitulatif -->
+  <div *ngIf="afficherTableau && titre && sections.length" class="table-responsive mt-4">
+    <h5 class="text-primary">Résumé du chapitre</h5>
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Matière</th>
+          <th>Structuration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ matiereSelectionnee }}</td>
+          <td>
+            <strong>Titre :</strong> {{ titre }}<br>
+            
+            <strong>Niveau :</strong> {{ niveau }}<br>
+            <strong>Sections :</strong>
+            <ul>
+              <li *ngFor="let s of sections">{{ s.titre }}</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <button class="btn btn-danger mt-2 btn-success" (click)="effacerChapitres()">Effacer tous les chapitres</button>
+</div>

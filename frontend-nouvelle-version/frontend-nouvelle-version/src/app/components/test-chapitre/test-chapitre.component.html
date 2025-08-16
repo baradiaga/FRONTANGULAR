@@ -1,0 +1,77 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h3 class="card-title">Test - {{ chapitre?.nom }}</h3>
+          <div class="badge badge-info">
+            Question {{ questionActuelle + 1 }} / {{ questions.length }}
+          </div>
+        </div>
+        <div class="card-body" *ngIf="!testTermine">
+          <div class="progress mb-4">
+            <div class="progress-bar" 
+                 [style.width.%]="((questionActuelle + 1) / questions.length) * 100">
+            </div>
+          </div>
+
+          <div *ngIf="questions.length > 0 && questionActuelle < questions.length">
+            <h4 class="mb-3">{{ questions[questionActuelle].questionText }}</h4>
+            
+            <div class="list-group">
+              <label class="list-group-item" 
+                     *ngFor="let option of questions[questionActuelle].options; let i = index">
+                <input type="radio" 
+                       [name]="'question-' + questionActuelle" 
+                       [value]="i"
+                       (change)="selectionnerReponse(i)"
+                       class="form-check-input me-2">
+                {{ option }}
+              </label>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" 
+                      class="btn btn-secondary" 
+                      [disabled]="questionActuelle === 0"
+                      (click)="questionPrecedente()">
+                Précédent
+              </button>
+              
+              <button type="button" 
+                      class="btn btn-primary" 
+                      [disabled]="reponseSelectionnee === null"
+                      (click)="questionSuivante()">
+                {{ questionActuelle === questions.length - 1 ? 'Terminer' : 'Suivant' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Résultats du test -->
+        <div class="card-body" *ngIf="testTermine">
+          <div class="text-center">
+            <h3 class="mb-3">Test terminé !</h3>
+            <div class="alert" [ngClass]="{
+              'alert-success': score >= 70,
+              'alert-warning': score >= 50 && score < 70,
+              'alert-danger': score < 50
+            }">
+              <h4>Votre score : {{ score }}%</h4>
+              <p>{{ bonnesReponses }} / {{ questions.length }} réponses correctes</p>
+            </div>
+
+            <div class="mt-4">
+              <button type="button" class="btn btn-primary me-2" (click)="recommencerTest()">
+                Recommencer le test
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="retourAuChapitre()">
+                Retour au chapitre
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

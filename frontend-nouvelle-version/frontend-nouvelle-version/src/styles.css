@@ -1,0 +1,34 @@
+/* You can add global styles to this file, and also import other style files */
+/* Thème clair par défaut */
+.light-theme {
+  --primary-color: #1c5980;
+  --primary-text: #2c3e50;
+  --bg-color: #ffffff;
+  --table-header-bg: var(--primary-color);
+  --table-header-text: #ffffff;
+  --row-hover: #e8f1f8;
+  --checkbox-checked-bg: var(--primary-color);
+  --btn-bg: var(--primary-color);
+  --btn-bg-hover: #154663;
+}
+
+/* Thème sombre */
+.dark-theme {
+  --primary-color: #1c9ae0;
+  --primary-text: #ffffff;
+  --bg-color: #1e1e2f;
+  --table-header-bg: #2c3e50;
+  --table-header-text: #ffffff;
+  --row-hover: #2a2a3d;
+  --checkbox-checked-bg: #1c9ae0;
+  --btn-bg: #1c9ae0;
+  --btn-bg-hover: #147ab7;
+}
+
+/* Applique les variables */
+body {
+  background-color: var(--bg-color);
+  color: var(--primary-text);
+}
+
+/* (et le reste de ton CSS qui utilise ces variables...) */
