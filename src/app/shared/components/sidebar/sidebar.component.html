@@ -17,8 +17,8 @@
            class="submenu">
         <button 
           *ngFor="let child of item.children" 
-          [routerLink]="child.route"
-          [queryParams]="child.queryParams"
+          (ngFor)="child.route"
+          (queryParams)="child.queryParams"
           class="submenu-item"
           routerLinkActive="active-submenu">
           {{ child.label }}

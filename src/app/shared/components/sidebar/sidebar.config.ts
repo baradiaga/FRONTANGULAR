@@ -123,7 +123,7 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     icon: 'route',
     defaultRoles: ['ETUDIANT'],
     children: [
-      { label: 'Parcours recommandés', route: 'Parcourrecommende', featureKey: 'parcours_recommandes_etudiant', queryParams: { type: 'RECOMMANDE' } },
+      { label: 'Parcours recommandés', route: 'arcourrecommende', featureKey: 'parcours_recommandes_etudiant', queryParams: { type: 'RECOMMANDE' } },
       { label: 'Parcours choisis', route: 'Parcourchoisi', featureKey: 'parcours_choisis_etudiant', queryParams: { type: 'CHOISI' } },
       { label: 'Parcours mixtes', route: 'parcoursmixte', featureKey: 'parcours_mixtes_etudiant', queryParams: { type: 'MIXTE' } }
     ]

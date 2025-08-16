@@ -51,7 +51,7 @@
         <td>{{ matiere.ec }}</td>
         <td>{{ matiere.coefficient }}</td>
    <td>
-  <a [routerLink]="['/matieres', matiere.slug]">Voir le syllabus</a>
+  <a (routerLink)="['/matieres', matiere.slug]">Voir le syllabus</a>
 </td>
         <td>{{ matiere.statut }}</td>
         <td><button>Action</button></td>

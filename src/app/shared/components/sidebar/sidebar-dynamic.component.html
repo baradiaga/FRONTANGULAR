@@ -1,128 +1,189 @@
 <ng-container *ngIf="role">
-<div class="main-menu">
-  <!-- Visible pour tous -->
-  <button (click)="toggleSubMenu(1)">Paramétrage</button>
-  <div *ngIf="activeMenu === 1" class="submenu">
-    <button routerLink="/Profilutilisateur">Profil utilisateur</button>
-    <button routerLink="/Modificationmotdepass">Modifier mot de passe</button>
-    <button routerLink="/Modificationprofil">Modifier profil</button>
-  </div>
-
-  <!-- Étudiant - Affichage statique conservé -->
-  <ng-container *ngIf="role === 'ETUDIANT'">
-    <button (click)="toggleSubMenu(2)">Gestion des remediation</button>
-    <div *ngIf="activeMenu === 2" class="submenu">
-      <button routerLink="/matieres">Matières</button>
-      <button routerLink="/score">Test de connaissance</button>
-      <button routerLink="/resultats">Résultats</button>
+  <div class="main-menu">
+    <!-- Visible pour tous -->
+    <button (click)="toggleSubMenu(1)">Paramétrage</button>
+    <div *ngIf="activeMenu === 1" class="submenu">
+      <button routerLink="/Profilutilisateur">Profil utilisateur</button>
+      <button routerLink="/Modificationmotdepass">Modifier mot de passe</button>
+      <button routerLink="/Modificationprofil">Modifier profil</button>
     </div>
 
-    <button (click)="toggleSubMenu(3)">Gestion des parcours</button>
-    <div *ngIf="activeMenu === 3" class="submenu">
-      <button routerLink="/admin/gestion-parcours" [queryParams]="{ type: 'mixte' }">Parcours mixtes</button>
-      <button routerLink="/admin/gestion-parcours" [queryParams]="{ type: 'recommande' }">Parcours recommandés</button>
-      <button routerLink="/admin/gestion-parcours" [queryParams]="{ type: 'choisi' }">Parcours choisis</button>
-    </div>
-    <button (click)="toggleSubMenu(4)">Apprentissage asynchrone</button>
-    <div *ngIf="activeMenu === 4" class="submenu">
-      <button routerLink="/sequence">Séquences</button>
-      <button routerLink="/activites">Activités</button>
-      <button routerLink="/evaluation">Évaluations</button>
-    </div>
-  </ng-container>
+    <!-- Étudiant - Affichage statique conservé -->
+    <ng-container *ngIf="role === 'ETUDIANT'">
+      <button (click)="toggleSubMenu(2)">Gestion des remediation</button>
+      <div *ngIf="activeMenu === 2" class="submenu">
+        <button routerLink="/matieres">Matières</button>
+        <button routerLink="/score">Test de connaissance</button>
+        <button routerLink="/resultats">Résultats</button>
+      </div>
 
-  <!-- Admin - Affichage statique conservé -->
-  <ng-container *ngIf="role === 'ADMIN'">
-    <button (click)="toggleSubMenu(2)">Gestion des utilisateurs</button>
-    <div *ngIf="activeMenu === 2" class="submenu">
-      <button routerLink="/admin/roles">Gestion Des rôles</button>
-      <button routerLink="/admin/permission">permissions</button>
-      <button routerLink="/admin/utilisateur"> Gestion utilisateur </button>
-    </div> 
-    
-    <button (click)="toggleSubMenu(3)">Gestion des fonctionnalites</button>
-    <div *ngIf="activeMenu === 3" class="submenu">
-      <button routerLink="/admin/fonctionnalites">ajouter fonctionnalite</button>
-      <button routerLink="/admin/attribution-fonctionnalite">Attribuer une fonctionnalité</button>
-      <button routerLink="/admin/attribution-fonctionnalite">Liste des fonctionnalités</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(4)">Gestion des formations</button>
-    <div *ngIf="activeMenu === 4" class="submenu">
-      <button routerLink="/admin/fonctionnalites">ajouter fonctionnalite</button>
-      <button routerLink="/admin/attribution-fonctionnalite">Attribuer une fonctionnalité</button>
-      <button routerLink="/admin/attribution-fonctionnalite">Liste des fonctionnalités</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(5)">Gestion des maquettes</button>
-    <div *ngIf="activeMenu === 5" class="submenu">
-      <button routerLink="/admin/gestion-unites">unite d'enseignement </button>
-      <button routerLink="/admin/gestion-element-constitutif">Eléments constitutifs</button>
-      <button routerLink="/admin/parametrage-chapitre">parametrage des chapitres</button>
-      <button routerLink="/admin/matieres">Structure des matieres</button>
-      <button routerLink="/admin/chapitres"> syllabus</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(6)">Gestion des inscriptions aux classes</button>
-    <div *ngIf="activeMenu === 6" class="submenu">
-      <button routerLink="/admin/fonctionnalites">x</button>
-      <button routerLink="/admin/inscriptionetudiant">inscriptions aux classes</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(7)">Gestion des équivalences</button>
-    <div *ngIf="activeMenu === 7" class="submenu">
-      <button routerLink="/admin/fonctionnalites">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(8)"> Gestion des parcours</button>
-    <div *ngIf="activeMenu === 8" class="submenu">
-      <button [routerLink]="['/admin/parcours']" [queryParams]="{ type: 'RECOMMANDE' }">Parcours recommandés</button>
-      <button [routerLink]="['/admin/parcours']" [queryParams]="{ type: 'CHOISI' }">Parcours choisis</button>
-      <button [routerLink]="['/admin/parcours']" [queryParams]="{ type: 'MIXTE' }">Parcours mixtes</button>
-    </div>
-
-    <button (click)="toggleSubMenu(9)">Gestion des ressources pédagogiques</button>
-    <div *ngIf="activeMenu === 9" class="submenu">
-      <button routerLink="/admin/fonctionnalites">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(10)">Gestion des échelles de connaissances</button>
-    <div *ngIf="activeMenu === 10" class="submenu">
-      <button routerLink="/admin/echelle-connaissance">Echelles de connaissances </button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(11)"> Gestion des catégories</button>
-    <div *ngIf="activeMenu === 11" class="submenu">
-      <button routerLink="/admin/categorie">catégories</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-    </div>
-    
-    <button (click)="toggleSubMenu(12)">Gestion des ressources pédagogiques</button>
-    <div *ngIf="activeMenu === 12" class="submenu">
-      <button routerLink="/admin/fonctionnalites">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-      <button routerLink="/admin/attribution-fonctionnalite">x</button>
-    </div>
-  </ng-container>
-
-  <!-- Autres rôles - Affichage dynamique basé sur les permissions -->
-  <ng-container *ngIf="role !== 'ADMIN' && role !== 'ETUDIANT'">
-    <ng-container *ngFor="let item of filteredSidebarItems; let i = index">
-      <button (click)="toggleSubMenu(i + 100)">{{ item.label }}</button>
-      <div *ngIf="activeMenu === i + 100 && item.children" class="submenu">
-        <button *ngFor="let child of item.children" [routerLink]="child.route">{{ child.label }}</button>
+      <button (click)="toggleSubMenu(3)">Gestion des parcours</button>
+      <div *ngIf="activeMenu === 3" class="submenu">
+        <button
+          routerLink="/admin/gestion-parcours"
+          [queryParams]="{ type: 'mixte' }"
+        >
+          Parcours mixtes
+        </button>
+        <button
+          routerLink="Parcourrecommende"
+          [queryParams]="{ type: 'recommande' }"
+        >
+          Parcou recommandés
+        </button>
+        <button
+          routerLink="/admin/gestion-parcours"
+          [queryParams]="{ type: 'choisi' }"
+        >
+          Parcours choisis
+        </button>
+      </div>
+      <button (click)="toggleSubMenu(4)">Apprentissage asynchrone</button>
+      <div *ngIf="activeMenu === 4" class="submenu">
+        <button routerLink="/sequence">Séquences</button>
+        <button routerLink="/activites">Activités</button>
+        <button routerLink="/evaluation">Évaluations</button>
       </div>
     </ng-container>
-  </ng-container>
 
-</div>
+    <!-- Admin - Affichage statique conservé -->
+    <ng-container *ngIf="role === 'ADMIN'">
+      <button (click)="toggleSubMenu(2)">Gestion des utilisateurs</button>
+      <div *ngIf="activeMenu === 2" class="submenu">
+        <button routerLink="/admin/roles">Gestion Des rôles</button>
+        <button routerLink="/admin/permission">permissions</button>
+        <button routerLink="/admin/utilisateur">Gestion utilisateur</button>
+      </div>
+
+      <button (click)="toggleSubMenu(3)">Gestion des fonctionnalites</button>
+      <div *ngIf="activeMenu === 3" class="submenu">
+        <button routerLink="/admin/fonctionnalites">
+          ajouter fonctionnalite
+        </button>
+        <button routerLink="/admin/attribution-fonctionnalite">
+          Attribuer une fonctionnalité
+        </button>
+        <button routerLink="/admin/attribution-fonctionnalite">
+          Liste des fonctionnalités
+        </button>
+      </div>
+
+      <button (click)="toggleSubMenu(4)">Gestion des formations</button>
+      <div *ngIf="activeMenu === 4" class="submenu">
+        <button routerLink="/admin/fonctionnalites">
+          ajouter fonctionnalite
+        </button>
+        <button routerLink="/admin/attribution-fonctionnalite">
+          Attribuer une fonctionnalité
+        </button>
+        <button routerLink="/admin/attribution-fonctionnalite">
+          Liste des fonctionnalités
+        </button>
+      </div>
+
+      <button (click)="toggleSubMenu(5)">Gestion des maquettes</button>
+      <div *ngIf="activeMenu === 5" class="submenu">
+        <button routerLink="/admin/gestion-unites">unite d'enseignement</button>
+        <button routerLink="/admin/gestion-element-constitutif">
+          Eléments constitutifs
+        </button>
+        <button routerLink="/admin/parametrage-chapitre">
+          parametrage des chapitres
+        </button>
+        <button routerLink="/admin/matieres">Structure des matieres</button>
+        <button routerLink="/admin/chapitres">syllabus</button>
+      </div>
+
+      <button (click)="toggleSubMenu(6)">
+        Gestion des inscriptions aux classes
+      </button>
+      <div *ngIf="activeMenu === 6" class="submenu">
+        <button routerLink="/admin/fonctionnalites">x</button>
+        <button routerLink="/admin/inscriptionetudiant">
+          inscriptions aux classes
+        </button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      </div>
+
+      <button (click)="toggleSubMenu(7)">Gestion des équivalences</button>
+      <div *ngIf="activeMenu === 7" class="submenu">
+        <button routerLink="/admin/fonctionnalites">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      </div>
+
+      <button (click)="toggleSubMenu(8)">Gestion des parcours</button>
+      <div *ngIf="activeMenu === 8" class="submenu">
+        <button
+          [routerLink]="['/admin/parcours']"
+          [queryParams]="{ type: 'RECOMMANDE' }"
+        >
+          Parcours recommandés
+        </button>
+        <button
+          [routerLink]="['/admin/parcours']"
+          [queryParams]="{ type: 'CHOISI' }"
+        >
+          Parcours choisis
+        </button>
+        <button
+          [routerLink]="['/admin/parcours']"
+          [queryParams]="{ type: 'MIXTE' }"
+        >
+          Parcours mixtes
+        </button>
+      </div>
+
+      <button (click)="toggleSubMenu(9)">
+        Gestion des ressources pédagogiques
+      </button>
+      <div *ngIf="activeMenu === 9" class="submenu">
+        <button routerLink="/admin/fonctionnalites">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      </div>
+
+      <button (click)="toggleSubMenu(10)">
+        Gestion des échelles de connaissances
+      </button>
+      <div *ngIf="activeMenu === 10" class="submenu">
+        <button routerLink="/admin/echelle-connaissance">
+          Echelles de connaissances
+        </button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      </div>
+
+      <button (click)="toggleSubMenu(11)">Gestion des catégories</button>
+      <div *ngIf="activeMenu === 11" class="submenu">
+        <button routerLink="/admin/categorie">catégories</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      </div>
+
+      <button (click)="toggleSubMenu(12)">
+        Gestion des ressources pédagogiques
+      </button>
+      <div *ngIf="activeMenu === 12" class="submenu">
+        <button routerLink="/admin/fonctionnalites">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+        <button routerLink="/admin/attribution-fonctionnalite">x</button>
+      </div>
+    </ng-container>
+
+    <!-- Autres rôles - Affichage dynamique basé sur les permissions -->
+    <ng-container *ngIf="role !== 'ADMIN' && role !== 'ETUDIANT'">
+      <ng-container *ngFor="let item of filteredSidebarItems; let i = index">
+        <button (click)="toggleSubMenu(i + 100)">{{ item.label }}</button>
+        <div *ngIf="activeMenu === i + 100 && item.children" class="submenu">
+          <button
+            *ngFor="let child of item.children"
+            [routerLink]="child.route"
+          >
+            {{ child.label }}
+          </button>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
 </ng-container>
-

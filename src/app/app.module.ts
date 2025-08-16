@@ -15,7 +15,7 @@ import { PrivateLayoutComponent } from './core/layouts/private-layout/private-la
 import { SyllabusComponent } from './features/curriculum/components/syllabus/syllabus.component';
 import { TestsListComponent } from './features/student/components/tests-list/tests-list.component';
 import { RecommendationComponent } from './features/student/components/recommendation/recommendation.component';
-import { ParcourrecommendeComponent } from './features/student/components/parcourrecommende/parcourrecommende.component';
+import { ParcourecommendeComponent } from './features/student/components/parcourrecommende/parcourrecommende.component';
 import { ParcourchoisiComponent } from './features/student/components/parcourchoisi/parcourchoisi.component';
 import { ProfilutilisateurComponent } from './shared/components/profilutilisateur/profilutilisateur.component';
 import { ModificationmotdepassComponent } from './shared/components/modificationmotdepass/modificationmotdepass.component';
@@ -53,7 +53,7 @@ import { CategoriesComponent } from './features/curriculum/components/categories
     SyllabusComponent,
     TestsListComponent,
     RecommendationComponent,
-    ParcourrecommendeComponent,
+    ParcourecommendeComponent,
     ParcourchoisiComponent,
     ProfilutilisateurComponent,
     ModificationmotdepassComponent,

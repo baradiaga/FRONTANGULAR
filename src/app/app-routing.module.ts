@@ -14,7 +14,7 @@ import { DashboardComponent } from './features/admin/components/dashboard/dashbo
 import { ProfilutilisateurComponent } from './shared/components/profilutilisateur/profilutilisateur.component';
 import { ModificationmotdepassComponent } from './shared/components/modificationmotdepass/modificationmotdepass.component';
 import { ModificationprofilComponent } from './shared/components/modificationprofil/modificationprofil.component';
-import { ParcourrecommendeComponent } from './features/student/components/parcourrecommende/parcourrecommende.component';
+import { ParcourecommendeComponent } from './features/student/components/parcourrecommende/parcourrecommende.component';
 import { ParcourchoisiComponent } from './features/student/components/parcourchoisi/parcourchoisi.component';
 import { roleGuard } from './core/guards/role.guard';
 import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
@@ -67,7 +67,7 @@ const routes: Routes = [
       { path: 'Profilutilisateur', component: ProfilutilisateurComponent },
       { path: 'Modificationmotdepass', component: ModificationmotdepassComponent },
       { path: 'Modificationprofil', component: ModificationprofilComponent },
-      { path: 'Parcourrecommende', component: ParcourrecommendeComponent },
+      { path: 'Parcourrecommende', component:ParcourecommendeComponent},
       { path: 'Parcourchoisi', component: ParcourchoisiComponent },
       { path: 'gestion-questionnaire', component: GestionQuestionnaireComponent, canActivate: [roleGuard], data: { roles: ['ENSEIGNANT', 'ADMIN'] } },
       { path: '', redirectTo: 'matieres', pathMatch: 'full' },
