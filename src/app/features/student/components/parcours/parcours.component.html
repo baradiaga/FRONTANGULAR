@@ -1,0 +1,24 @@
+<div class="parcours-container">
+
+  <h2 *ngIf="typeParcours === 'RECOMMANDE'">📌 Parcours recommandés</h2>
+  <h2 *ngIf="typeParcours === 'CHOISI'">📘 Parcours choisis</h2>
+  <h2 *ngIf="typeParcours === 'MIXTE'">⚡ Parcours mixtes</h2>
+
+  <div *ngFor="let matiere of matieres" class="matiere-section">
+    <h3>{{ matiere }}</h3>
+    <div class="cards-grid">
+      <div *ngFor="let chapitre of getChapitresParMatiere(matiere)" class="card">
+        <h4>{{ chapitre.titreChapitre }}</h4>
+        
+        <p><strong>Score :</strong> 
+          <span [ngClass]="getCouleurScore(chapitre.score)">
+            {{ chapitre.score }}%
+          </span>
+        </p>
+        <p><strong>Dernier test :</strong> {{ chapitre.dateTest }}</p>
+        
+        <button class="btn-voir" (click)="voirChapitre(chapitre.id)">👁 Voir</button>
+      </div>
+    </div>
+  </div>
+</div>

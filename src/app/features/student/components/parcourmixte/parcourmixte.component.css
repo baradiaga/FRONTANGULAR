@@ -1,0 +1,91 @@
+/* === Container principal === */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* === Titre principal === */
+h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* === Grille des chapitres === */
+.chapitre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* === Carte de chapitre === */
+.card {
+  border-radius: 14px;
+  padding: 16px;
+  background-color: var(--card-bg, #ffffff);
+  color: var(--primary-text, #333);
+  border: 1px solid var(--card-border, #e0e0e0);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* === Badge Type (recommandé / choisi) === */
+.badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+.badge.bg-info {
+  background-color: var(--primary-color);
+  color: #fff !important;
+}
+
+/* === Texte des statuts === */
+.text-success {
+  color: #28a745 !important;
+}
+
+.text-warning {
+  color: #ffc107 !important;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+/* === Boutons === */
+button.btn {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button.btn:hover {
+  transform: scale(1.05);
+}
+
+/* === Dark theme === */
+.dark-theme .card {
+  background-color: var(--bg-color, #2b2c3d);
+  color: var(--primary-text, #f1f1f1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-theme h2 {
+  color: var(--primary-color, #1c9ae0);
+}
+
+.dark-theme .card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}

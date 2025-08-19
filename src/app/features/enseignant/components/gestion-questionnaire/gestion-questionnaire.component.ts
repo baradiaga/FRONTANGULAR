@@ -12,7 +12,7 @@ export class GestionQuestionnaireComponent implements OnInit {
   // Mode actuel
   modeCreation: 'manuel' | 'automatique' = 'manuel';
 
-  matieres: string[] = ['Mathématiques', 'Physique', 'Chimie', 'Biologie', 'Français', 'Histoire', 'Géographie'];
+  matieres: string[] = ['Mathématiques', 'Physique', 'Chimie'];
 
   // Mode manuel
   questionnaire: Questionnaire = {

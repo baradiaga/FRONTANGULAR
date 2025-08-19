@@ -1,0 +1,110 @@
+.parcours-container {
+  padding: 16px;
+}
+
+.filtre-matieres-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filtre-matieres-horizontal span {
+  font-weight: bold;
+}
+
+.filtre-matieres-horizontal button {
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--primary-color);
+  background-color: transparent;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filtre-matieres-horizontal button:hover,
+.filtre-matieres-horizontal button.selected {
+  background-color: var(--primary-color); /* même couleur que le navbar */
+  color: #fff;
+}
+
+.search-input {
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  margin-left: auto;
+  background-color: var(--input-bg);
+  color: var(--input-text);
+}
+
+/* Tri */
+.tri {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn-ordre {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--primary-color);
+  background: transparent;
+  color: var(--primary-color);
+}
+.btn-ordre:hover {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* Cartes */
+.chapitre-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.chapitre-card {
+  background: var(--bg-color);
+  color: var(--primary-text);
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 2px 6px var(--card-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.chapitre-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px var(--card-shadow);
+}
+
+/* Badges statut */
+.badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+.badge.non\ commencé { background-color: #dc3545; color: #fff; }
+.badge.en\ cours { background-color: #ffc107; color: #212529; }
+.badge.terminé { background-color: #28a745; color: #fff; }
+
+/* Actions */
+.actions {
+  margin-top: 10px;
+}
+.actions button {
+  margin-right: 6px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  background-color: var(--btn-bg);
+  color: var(--primary-text);
+}
+.actions button:hover {
+  opacity: 0.9;
+}

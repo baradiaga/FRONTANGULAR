@@ -1,83 +1,223 @@
 .parcours-container {
-  max-width: 800px;
-  margin: auto;
   padding: 20px;
   font-family: Arial, sans-serif;
 }
 
-h2 {
-  text-align: center;
-  color: #2c3e50;
+.filtre-matieres {
+  margin-bottom: 15px;
 }
 
-.tri {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
+.filtre-matieres span {
+  margin-right: 10px;
+  font-weight: bold;
 }
-.tri button {
-  margin-left: 10px;
-  padding: 6px 12px;
-  border: none;
-  border-radius: 8px;
+
+.filtre-matieres button {
+  margin-right: 5px;
+  margin-bottom: 5px;
+  padding: 5px 12px;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  background-color: white;
+  color: #007bff;
   cursor: pointer;
-  background: #ecf0f1;
+  transition: background 0.2s, color 0.2s;
 }
-.tri button.active {
-  background: #3498db;
+
+.filtre-matieres button:hover {
+  background-color: #007bff;
   color: white;
 }
 
+.filtre-matieres button.selected {
+  background-color: #007bff;
+  color: white;
+}
+
+.chapitre-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
 .chapitre-card {
-  background: #f8f9fa;
-  border: 1px solid #ddd;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 15px;
-  margin-bottom: 15px;
-  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
-}
-.chapitre-card.termine {
-  opacity: 0.6;
-  border-left: 5px solid green;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  background-color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.chapitre-card h3 {
-  margin-top: 0;
-  color: #2c3e50;
+.chapitre-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-.score-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.score-bar {
-  flex: 1;
-  height: 12px;
-  background: #eee;
-  border-radius: 5px;
-  overflow: hidden;
-}
-.score-fill {
-  height: 100%;
-  transition: width 0.5s;
+/* Badge statut */
+.badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.85em;
+  text-transform: capitalize;
 }
 
+.badge.non\ commencé { background-color: #dc3545; }
+.badge.en\ cours { background-color: #ffc107; color: #212529; }
+.badge.terminé { background-color: #28a745; }
+
+/* Boutons actions statut */
 .actions {
   margin-top: 10px;
 }
-button {
-  margin-right: 8px;
-  padding: 6px 12px;
-  border: none;
-  border-radius: 8px;
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  border-right: 1px solid #ccc;
+  background-color: #f8f9fa;
+}
+
+.sidebar h3 {
+  margin-top: 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 5px 8px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px;
+  margin-bottom: 5px;
   cursor: pointer;
-  transition: 0.2s;
+  border-radius: 4px;
+  transition: background 0.2s;
 }
-button:hover {
-  opacity: 0.85;
+
+.sidebar li:hover {
+  background-color: #e2e6ea;
 }
-button:first-child { background-color: #3498db; color: white; }
-button:nth-child(2) { background-color: #27ae60; color: white; }
-button:nth-child(3) { background-color: #f39c12; color: white; }
-button:nth-child(4) { background-color: #2ecc71; color: white; }
+
+.sidebar li.selected {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Section chapitres */
+.chapitres {
+  flex: 1;
+  padding: 20px;
+  margin-left: 240px;
+}
+
+.tri {
+  margin-bottom: 20px;
+}
+
+/* Cartes chapitres */
+.chapitre-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.chapitre-card {
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  background-color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.chapitre-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Badge statut */
+.badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 0.85em;
+  text-transform: capitalize;
+}
+
+.badge.non\ commencé { background-color: #dc3545; }
+.badge.en\ cours { background-color: #ffc107; color: #212529; }
+.badge.terminé { background-color: #28a745; }
+
+/* Boutons actions statut */
+.actions {
+  margin-top: 10px;
+}
+
+.actions button {
+  margin-right: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.actions button:nth-child(1) { background-color: #ffc107; color: #212529; }
+.actions button:nth-child(2) { background-color: #28a745; color: white; }
+.actions button:nth-child(3) { background-color: #dc3545; color: white; }
+
+.actions button:hover {
+  opacity: 0.8;
+}
+.filtre-matieres-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 5px;
+}
+
+.filtre-matieres-horizontal span {
+  font-weight: bold;
+}
+
+.filtre-matieres-horizontal button {
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid #007bff;
+  background-color: white;
+  color: #007bff;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filtre-matieres-horizontal button.selected,
+.filtre-matieres-horizontal button:hover {
+  background-color: #1c5980;
+  color: white;
+}
+
+.search-input {
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  margin-left: auto; /* pousse l’input à droite */
+}

@@ -1,46 +1,36 @@
 <div class="parcours-container">
-  <h2>📘 Parcours recommandés</h2>
-
-  <!-- Options de tri -->
-  <div class="tri">
-    <label>🔽 Trier par :</label>
-    <button (click)="changerTri('score')" [class.active]="triPar === 'score'">Score</button>
-    <button (click)="changerTri('matiere')" [class.active]="triPar === 'matiere'">Matière</button>
+  <!-- Liste des matières horizontale -->
+  <div class="filtre-matieres-horizontal">
+    <span>Matières :</span>
+    <button 
+      *ngFor="let mat of matieresFiltres"
+      (click)="changerMatiere(mat)"
+      [class.selected]="matiereSelectionnee === mat"
+    >
+      {{ mat }}
+    </button>
+    <button (click)="changerMatiere(null)" [class.selected]="!matiereSelectionnee">Toutes</button>
+    <input type="text" placeholder="Rechercher une matière" [(ngModel)]="searchMatiere" class="search-input">
   </div>
 
+  <hr>
+
   <!-- Liste des chapitres -->
-  <div *ngIf="chapitres.length > 0; else aucunChapitre">
-    <div *ngFor="let chapitre of chapitresTries" class="chapitre-card" [class.termine]="chapitre.statut === 'terminé'">
-      <h3>{{ chapitre.nom }}</h3>
-      <p><strong>Matière :</strong> {{ chapitre.matiere }}</p>
-      <p><strong>Raison :</strong> {{ chapitre.raison }}</p>
-
-      <!-- Score avec barre de progression -->
-      <div class="score-wrapper">
-        <div class="score-bar">
-          <div class="score-fill"
-               [style.width.%]="chapitre.score"
-               [style.background]="chapitre.score < 50 ? 'red' : (chapitre.score < 70 ? 'orange' : 'green')">
-          </div>
-        </div>
-        <span>{{ chapitre.score }}/100</span>
-      </div>
-
-      <!-- Statut -->
-      <p><strong>Statut :</strong> {{ chapitre.statut }}</p>
-
-      <!-- Actions -->
+  <div class="chapitre-list">
+    <div *ngFor="let chap of chapitresFiltres" class="chapitre-card">
+      <h4>{{ chap.nom }}</h4>
+      <p><strong>Matière :</strong> {{ chap.matiere }}</p>
+      <p><strong>Score :</strong> {{ chap.score }}%</p>
+      <p><strong>Statut :</strong> <span class="badge" [ngClass]="chap.statut">{{ chap.statut }}</span></p>
       <div class="actions">
-        <button (click)="afficherDetails(chapitre)">📖 Détails</button>
-        <button (click)="accederRessources(chapitre)">🎯 Ressources</button>
-        <button *ngIf="chapitre.statut !== 'en cours'" (click)="changerStatut(chapitre, 'en cours')">🚀 Commencer</button>
-        <button *ngIf="chapitre.statut !== 'terminé'" (click)="changerStatut(chapitre, 'terminé')">✅ Terminer</button>
+        <button *ngIf="chap.statut !== 'en cours'" (click)="changerStatut(chap, 'en cours')">Commencer</button>
+        <button *ngIf="chap.statut !== 'terminé'" (click)="changerStatut(chap, 'terminé')">Terminer</button>
+        <button *ngIf="chap.statut !== 'non commencé'" (click)="changerStatut(chap, 'non commencé')">Réinitialiser</button>
       </div>
     </div>
   </div>
 
-  <!-- Message si aucun chapitre -->
   <ng-template #aucunChapitre>
-    <p>Aucun chapitre recommandé pour le moment 🎉</p>
+    <p>Aucun chapitre trouvé pour cette matière.</p>
   </ng-template>
 </div>

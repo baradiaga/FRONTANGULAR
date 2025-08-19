@@ -1,1 +1,63 @@
-<p>test two!</p>
+<div class="parcours-container">
+  <!-- Barre filtres matières horizontale -->
+  <div class="filtre-matieres-horizontal">
+    <span>Matières :</span>
+
+    <button
+      *ngFor="let mat of matieresFiltres"
+      (click)="changerMatiere(mat)"
+      [class.selected]="matiereSelectionnee === mat"
+    >
+      {{ mat }}
+    </button>
+
+    <button (click)="changerMatiere(null)" [class.selected]="!matiereSelectionnee">
+      Toutes
+    </button>
+
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Rechercher une matière"
+      [(ngModel)]="searchMatiere"
+    />
+  </div>
+
+  <!-- Barre de tri -->
+  <div class="tri">
+    <label for="tri">Trier par :</label>
+    <select id="tri" [(ngModel)]="triPar">
+      <option value="score">Score</option>
+      <option value="matiere">Matière</option>
+    </select>
+
+    <button class="btn-ordre" (click)="toggleOrdre()" [title]="ordreAsc ? 'Ordre croissant' : 'Ordre décroissant'">
+      {{ ordreAsc ? '↑' : '↓' }}
+    </button>
+  </div>
+
+  <!-- Liste des chapitres -->
+  <ng-container *ngIf="chapitresFiltres.length; else aucunChapitre">
+    <div class="chapitre-list">
+      <div *ngFor="let chap of chapitresFiltres" class="chapitre-card">
+        <h4>{{ chap.nom }}</h4>
+        <p><strong>Matière :</strong> {{ chap.matiere }}</p>
+        <p><strong>Score :</strong> {{ chap.score }}%</p>
+        <p>
+          <strong>Statut :</strong>
+          <span class="badge" [ngClass]="chap.statut">{{ chap.statut }}</span>
+        </p>
+
+        <div class="actions">
+          <button *ngIf="chap.statut !== 'en cours'" (click)="changerStatut(chap, 'en cours')">Commencer</button>
+          <button *ngIf="chap.statut !== 'terminé'" (click)="changerStatut(chap, 'terminé')">Terminer</button>
+          <button *ngIf="chap.statut !== 'non commencé'" (click)="changerStatut(chap, 'non commencé')">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #aucunChapitre>
+    <p>Aucun chapitre choisi pour cette matière.</p>
+  </ng-template>
+</div>

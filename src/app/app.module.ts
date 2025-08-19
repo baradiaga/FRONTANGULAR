@@ -1,10 +1,14 @@
 import { NgModule } from '@angular/core';
-
 import { RouterModule } from '@angular/router';
 import { BrowserModule } from '@angular/platform-browser';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { AngularEditorModule } from '@kolkov/angular-editor';
+
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+
+// Components
 import { LoginComponent } from './features/authentication/components/login/login.component';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 import { UserListComponent } from './features/admin/components/user-list/user-list.component';
@@ -16,7 +20,7 @@ import { SyllabusComponent } from './features/curriculum/components/syllabus/syl
 import { TestsListComponent } from './features/student/components/tests-list/tests-list.component';
 import { RecommendationComponent } from './features/student/components/recommendation/recommendation.component';
 import { ParcourecommendeComponent } from './features/student/components/parcourrecommende/parcourrecommende.component';
-import { ParcourchoisiComponent } from './features/student/components/parcourchoisi/parcourchoisi.component';
+import { ParcourchoisComponent } from './features/student/components/parcourchoisi/parcourchoisi.component';
 import { ProfilutilisateurComponent } from './shared/components/profilutilisateur/profilutilisateur.component';
 import { ModificationmotdepassComponent } from './shared/components/modificationmotdepass/modificationmotdepass.component';
 import { ModificationprofilComponent } from './shared/components/modificationprofil/modificationprofil.component';
@@ -26,25 +30,20 @@ import { ResourcepedagogiqueComponent } from './features/curriculum/components/r
 import { SequencesComponent } from './features/curriculum/components/sequences/sequences.component';
 import { ActivitesComponent } from './features/curriculum/components/activites/activites.component';
 import { EvaluationsComponent } from './features/curriculum/components/evaluations/evaluations.component';
-import { ReactiveFormsModule } from '@angular/forms';
-import { roleGuard } from './core/guards/role.guard';
 import { SidebarComponent } from './shared/components/sidebar/sidebar.component';
 import { DashboardDirective } from './shared/directives/dashboard.directive';
-import { HttpClientModule } from '@angular/common/http';
-import { AngularEditorModule } from '@kolkov/angular-editor';
 import { EtudiantLayoutComponent } from './core/layouts/etudiant-layout/etudiant-layout.component';
 import { DashboardComponent } from './features/admin/components/dashboard/dashboard.component';
 import { CategoriesComponent } from './features/curriculum/components/categories/categories.component';
-
-
-
+import { ParcourmixteComponent } from './features/student/components/parcourmixte/parcourmixte.component';
+import { ParcoursComponent } from './features/student/components/parcours/parcours.component';
+import { ChapitreDetailComponent } from './features/student/components/chapitre-detail/chapitre-detail.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
     NavbarComponent,
-   
     UserListComponent,
     FooterComponent,
     MatieresReprendreComponent,
@@ -53,8 +52,8 @@ import { CategoriesComponent } from './features/curriculum/components/categories
     SyllabusComponent,
     TestsListComponent,
     RecommendationComponent,
-    ParcourecommendeComponent,
-    ParcourchoisiComponent,
+    ParcourecommendeComponent,   // ✅ ajouté ici
+    ParcourchoisComponent,
     ProfilutilisateurComponent,
     ModificationmotdepassComponent,
     ModificationprofilComponent,
@@ -69,13 +68,19 @@ import { CategoriesComponent } from './features/curriculum/components/categories
     EtudiantLayoutComponent,
     DashboardComponent,
     CategoriesComponent,
-   
-   
-  
-   
-    
+    ParcourmixteComponent,
+    ParcoursComponent,
+    ChapitreDetailComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, FormsModule, ReactiveFormsModule, RouterModule, HttpClientModule, AngularEditorModule ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,          // ✅ nécessaire pour ngModel
+    ReactiveFormsModule,
+    RouterModule,
+    HttpClientModule,
+    AngularEditorModule
+  ],
   providers: [],
   bootstrap: [AppComponent],
 })

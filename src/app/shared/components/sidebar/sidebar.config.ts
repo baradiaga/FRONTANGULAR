@@ -100,7 +100,8 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     defaultRoles: ['ADMIN', 'RESPONSABLE_FORMATION'],
     children: [
       { label: 'Créer équivalence', route: '/admin/creer-equivalence', featureKey: 'creer_equivalence' },
-      { label: 'Liste équivalences', route: '/admin/liste-equivalences', featureKey: 'liste_equivalences' }
+      { label: 'Liste équivalences', route: '/admin/liste-equivalences', featureKey: 'liste_equivalences' },
+      { label: 'Liste ', route: '/admin/liste-equivalences', featureKey: 'liste_equivalences' }
     ]
   },
   {
@@ -122,11 +123,12 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     featureKey: 'mes_parcours_etudiant',
     icon: 'route',
     defaultRoles: ['ETUDIANT'],
-    children: [
-      { label: 'Parcours recommandés', route: 'arcourrecommende', featureKey: 'parcours_recommandes_etudiant', queryParams: { type: 'RECOMMANDE' } },
-      { label: 'Parcours choisis', route: 'Parcourchoisi', featureKey: 'parcours_choisis_etudiant', queryParams: { type: 'CHOISI' } },
-      { label: 'Parcours mixtes', route: 'parcoursmixte', featureKey: 'parcours_mixtes_etudiant', queryParams: { type: 'MIXTE' } }
-    ]
+   children: [
+  { label: 'Parcours recommandés', route: 'parcours', featureKey: 'parcours_recommandes_etudiant', queryParams: { type: 'RECOMMANDE' } },
+  { label: 'Parcours choisis', route: 'parcours', featureKey: 'parcours_choisis_etudiant', queryParams: { type: 'CHOISI' } },
+  { label: 'Parcours mixtes', route: 'parcours', featureKey: 'parcours_mixtes_etudiant', queryParams: { type: 'MIXTE' } }
+]
+
   },
   {
     id: 9,
@@ -162,8 +164,9 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
       { label: 'Sous-catégories', route: '/admin/sous-categories', featureKey: 'sous_categories' }
     ]
   },
+  
   {
-    id: 12,
+    id: 13,
     label: 'Gestion des questionnaires',
     featureKey: 'gestion_questionnaires',
     icon: 'help-circle',
@@ -175,7 +178,18 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     ]
   },
   {
-    id: 13,
+    id: 14,
+    label: '  ressources externes',
+    featureKey: 'gestion_categories',
+    icon: 'tag',
+    defaultRoles: ['ADMIN'],
+    children: [
+      { label: 'ressources externes ', route: '/admin/categorie', featureKey: 'categories' },
+      { label: 'Banque de resource', route: '/admin/sous-categories', featureKey: 'sous_categories' }
+    ]
+  },
+  {
+    id: 14,
     label: 'Gestion des remédiation',
     featureKey: 'gestion_remediation',
     icon: 'refresh-cw',
@@ -187,7 +201,7 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     ]
   },
   {
-    id: 14,
+    id: 15,
     label: 'Apprentissage asynchrone',
     featureKey: 'apprentissage_asynchrone',
     icon: 'play-circle',
@@ -199,7 +213,7 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     ]
   },
   {
-    id: 15,
+    id: 16,
     label: 'Tutorat',
     featureKey: 'tutorat',
     icon: 'user-check',
@@ -211,7 +225,7 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     ]
   },
   {
-    id: 16,
+    id: 17,
     label: 'Enseignement',
     featureKey: 'enseignement',
     icon: 'graduation-cap',
@@ -223,7 +237,7 @@ export const COMPLETE_SIDEBAR_CONFIG: MenuItem[] = [
     ]
   },
   {
-    id: 17,
+    id: 18,
     label: 'Innovation pédagogique',
     featureKey: 'innovation_pedagogique',
     icon: 'lightbulb',
@@ -256,7 +270,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<UserRole, string[]> = {
     'parametrage', 'profil_utilisateur', 'modifier_mot_passe', 'modifier_profil',
     'gestion_remediation', 'matieres', 'test_connaissance', 'resultats',
     'mes_parcours_etudiant', 'parcours_recommandes_etudiant', 'parcours_choisis_etudiant', 'parcours_mixtes_etudiant',
-    'apprentissage_asynchrone', 'sequences', 'activites', 'evaluations'
+    'apprentissage_asynchrone', 'sequences', 'activites', 'evaluations',
   ],
   TUTEUR: [
     'parametrage', 'profil_utilisateur', 'modifier_mot_passe', 'modifier_profil',

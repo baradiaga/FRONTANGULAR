@@ -1,0 +1,17 @@
+<div *ngIf="chapitre" class="chapitre-detail">
+  <h2>{{ chapitre.titreChapitre }}</h2>
+  <p><strong>Matière :</strong> {{ chapitre.matiere }}</p>
+  
+  <p *ngIf="chapitre.score"><strong>Score :</strong> {{ chapitre.score }}%</p>
+  <p *ngIf="chapitre.dateTest"><strong>Dernier test :</strong> {{ chapitre.dateTest }}</p>
+
+  <div class="contenu">
+    <p>Ici tu pourras afficher le contenu du chapitre récupéré depuis l’API.</p>
+  </div>
+
+  <a routerLink="/parcours" class="btn-retour">← Retour aux parcours</a>
+</div>
+
+<div *ngIf="!chapitre">
+  <p>Chapitre introuvable ❌</p>
+</div>

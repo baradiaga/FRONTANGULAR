@@ -16,13 +16,14 @@
       <div *ngIf="activeMenu === item.id && item.children && item.children.length > 0" 
            class="submenu">
         <button 
-          *ngFor="let child of item.children" 
-          (ngFor)="child.route"
-          (queryParams)="child.queryParams"
-          class="submenu-item"
-          routerLinkActive="active-submenu">
-          {{ child.label }}
-        </button>
+  *ngFor="let child of item.children" 
+  [routerLink]="child.route"
+  [queryParams]="child.queryParams"
+  class="submenu-item"
+  routerLinkActive="active-submenu">
+  {{ child.label }}
+</button>
+
       </div>
     </ng-container>
 
