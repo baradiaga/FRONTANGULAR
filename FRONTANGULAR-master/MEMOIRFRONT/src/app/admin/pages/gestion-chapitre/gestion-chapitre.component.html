@@ -1,0 +1,54 @@
+<div class="form-group">
+  <label>Matière :</label>
+  <select [(ngModel)]="matiereSelectionnee" (change)="onMatiereChange()" class="form-control">
+    <option value="" disabled selected>-- Choisir une matière --</option>
+    <option *ngFor="let mat of matieres" [value]="mat">{{ mat }}</option>
+  </select>
+
+  <label class="mt-2">Chapitre :</label>
+  <select [(ngModel)]="niveauSelectionne" (change)="tryChargerStructure()" class="form-control">
+    <option value="" disabled selected>-- Choisir chapitre --</option>
+    <option *ngFor="let niv of niveaux" [value]="niv">{{ niv }}</option>
+  </select>
+</div>
+
+<div *ngIf="structureChargee">
+  <!-- Titre du chapitre -->
+  <div class="form-group mb-3 mt-4">
+    <label for="titreChapitre">Titre du chapitre :</label>
+    <input id="titreChapitre" type="text" [(ngModel)]="titreChapitre" class="form-control" placeholder="Entrez le titre du chapitre" />
+  </div>
+
+  <!-- Objectif pédagogique -->
+  <div class="form-group mb-3">
+    <label>Objectif pédagogique du chapitre</label>
+    <angular-editor
+      [(ngModel)]="objectif"
+      [config]="editorConfig"
+      placeholder="Objectif pédagogique du chapitre">
+    </angular-editor>
+  </div>
+
+  <!-- Sections -->
+  <div *ngFor="let section of contenuParSection; let i = index" class="form-group mb-3 border p-3 rounded">
+    <h5 class="text-primary">Section {{ i + 1 }}</h5>
+
+    <!-- Titre de la section -->
+    <label for="titreSection{{i}}">Titre de la section :</label>
+    <input id="titreSection{{i}}" type="text" class="form-control custom-input" [(ngModel)]="section.titre" class="form-control mb-2" placeholder="Entrez le titre de la section" />
+
+    <!-- Contenu -->
+    <angular-editor
+      [(ngModel)]="section.contenu"
+      [config]="editorConfig"
+      placeholder="Contenu de la section">
+    </angular-editor>
+
+    <!-- Fichier ressource -->
+    <label class="mt-2">Ressource (fichier)</label>
+    <input type="file" (change)="onFileSelected($event, i)" class="form-control-file" />
+  </div>
+
+  <button class="btn btn-success" (click)="enregistrerChapitreComplet()">Enregistrer le chapitre complet</button>
+  <button class="btn btn-secondary" (click)="viderLocalStorage()">Vider LocalStorage</button>
+</div>

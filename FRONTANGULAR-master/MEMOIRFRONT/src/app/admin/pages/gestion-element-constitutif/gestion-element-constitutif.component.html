@@ -1,0 +1,77 @@
+<div class="container">
+
+  <h2 class="title">Gestion des Éléments Constitutifs</h2>
+
+  <div class="form-group">
+    <label for="select-unite">Unité d’Enseignement</label>
+    <select id="select-unite" [(ngModel)]="selectedUniteCode" (change)="onSelectUnite(selectedUniteCode)">
+      <option value="">-- Sélectionnez une UE --</option>
+      <option *ngFor="let ue of unites" [value]="ue.code">{{ ue.nom }} ({{ ue.code }})</option>
+    </select>
+  </div>
+
+  <button *ngIf="selectedUniteCode" class="btn btn-primary" (click)="showFormForNew()">Ajouter un Élément Constitutif</button>
+
+  <table *ngIf="selectedUniteCode && elements.length > 0" class="table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Nom</th>
+        <th>Description</th>
+        <th>Crédit</th>
+        <th>Responsable</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ec of elements; let i = index">
+        <td>{{ ec.code }}</td>
+        <td>{{ ec.nom }}</td>
+        <td>{{ ec.description }}</td>
+        <td>{{ ec.credit }}</td>
+        <td>{{ ec.responsable }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="onEdit(i)">Modifier</button>
+          <button class="btn btn-danger btn-sm" (click)="onDelete(i)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <form *ngIf="elementFormVisible" (ngSubmit)="onSubmit()" #ecForm="ngForm" class="ue-form">
+    <h3>{{ editingIndex !== null ? 'Modifier' : 'Ajouter' }} un Élément Constitutif</h3>
+
+    <div class="form-group">
+      <label for="ec-code">Code</label>
+      <input id="ec-code" type="text" [(ngModel)]="ec.code" name="code" required />
+    </div>
+
+    <div class="form-group">
+      <label for="ec-nom">Nom</label>
+      <input id="ec-nom" type="text" [(ngModel)]="ec.nom" name="nom" required />
+    </div>
+
+    <div class="form-group">
+      <label for="ec-description">Description</label>
+      <textarea id="ec-description" rows="3" [(ngModel)]="ec.description" name="description"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="ec-credit">Coeffcients</label>
+      <input id="ec-credit" type="number" [(ngModel)]="ec.credit" name="credit" required />
+    </div>
+
+    <div class="form-group">
+      <label for="ec-responsable">Responsable</label>
+      <input id="ec-responsable" type="text" [(ngModel)]="ec.responsable" name="responsable" />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-success" [disabled]="ecForm.invalid">
+        {{ editingIndex !== null ? 'Enregistrer' : 'Ajouter' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Annuler</button>
+    </div>
+  </form>
+
+</div>

@@ -1,0 +1,53 @@
+<div *ngIf="questionnaire">
+  <h2>{{ questionnaire.titre }}</h2>
+  <p><strong>Matière :</strong> {{ questionnaire.matiere }} | <strong>Chapitre :</strong> {{ questionnaire.chapitre }}</p>
+
+  <form [formGroup]="questionnaireForm" (ngSubmit)="onSubmit()">
+    <div formArrayName="questions">
+      <div *ngFor="let question of questionnaire.questions; let i = index" [formGroupName]="i" class="question-card">
+        <p><strong>Q{{ i + 1 }} :</strong> {{ question.enonce }}</p>
+
+        <!-- QCM -->
+        <div *ngIf="question.type === 'qcm'" formArrayName="reponses">
+          <div *ngFor="let r of question.reponses; let j = index">
+            <label>
+              <input type="checkbox" [formControlName]="j">
+              {{ r.texte }}
+            </label>
+          </div>
+        </div>
+
+        <!-- QCU -->
+        <div *ngIf="question.type === 'qcu'">
+          <div *ngFor="let r of question.reponses; let j = index">
+            <label>
+              <input type="radio" [value]="j" formControlName="reponse">
+              {{ r.texte }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Vrai/Faux -->
+        <div *ngIf="question.type === 'vrai_faux'">
+          <label>
+            <input type="radio" [value]="true" formControlName="reponseVraiFaux"> Vrai
+          </label>
+          <label>
+            <input type="radio" [value]="false" formControlName="reponseVraiFaux"> Faux
+          </label>
+        </div>
+
+        <!-- Texte libre -->
+        <div *ngIf="question.type === 'texte_libre'">
+          <textarea formControlName="reponseTexte" rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="submitted">Valider</button>
+  </form>
+
+  <div *ngIf="submitted">
+    <h3>Score obtenu : {{ score }}</h3>
+  </div>
+</div>

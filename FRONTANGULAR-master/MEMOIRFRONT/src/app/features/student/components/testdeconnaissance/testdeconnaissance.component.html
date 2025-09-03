@@ -1,0 +1,95 @@
+<div class="test-container">
+
+  <!-- SÉLECTION DE MATIÈRE -->
+  <div *ngIf="!questionnaireSelectionne">
+    <h3>Choisir une matière</h3>
+    <select [(ngModel)]="matiereSelectionnee" (ngModelChange)="onMatiereChange()">
+      <option value="">-- Sélectionner une matière --</option>
+      <option *ngFor="let matiere of matieres" [value]="matiere">{{ matiere }}</option>
+    </select>
+
+    <div *ngIf="chargementEnCours">Chargement des questionnaires...</div>
+    <div *ngIf="messageErreur" class="erreur">{{ messageErreur }}</div>
+
+    <div *ngIf="questionnairesDisponibles.length">
+      <h4>Questionnaires disponibles</h4>
+      <ul>
+        <li *ngFor="let q of questionnairesDisponibles">
+          <button (click)="selectionnerQuestionnaire(q)">{{ q.titre }}</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TEST EN COURS -->
+  <div *ngIf="questionnaireSelectionne && testEnCours">
+    <h3>{{ questionnaireSelectionne.titre }}</h3>
+    <p>Temps restant : {{ getTempsFormate() }}</p>
+    <p>Progression : {{ getProgressionPourcentage() }}%</p>
+
+    <!-- QUESTION -->
+    <div *ngIf="reponsesEtudiant[questionActuelle]">
+      <h4>Question {{ questionActuelle + 1 }} : {{ questionnaireSelectionne.questions[questionActuelle].enonce }}</h4>
+
+      <!-- QCM -->
+      <div *ngIf="questionnaireSelectionne.questions[questionActuelle].type === 'qcm'">
+        <div *ngFor="let reponse of questionnaireSelectionne.questions[questionActuelle].reponses; let i = index">
+          <label>
+            <input type="checkbox"
+                  
+       [checked]="isReponseSelectionnee(questionActuelle, i)"
+       (change)="onReponseQCMChange(i, $any($event.target).checked)">
+
+            {{ reponse.texte }}
+          </label>
+        </div>
+      </div>
+
+      <!-- QCU -->
+      <div *ngIf="questionnaireSelectionne.questions[questionActuelle].type === 'qcu'">
+        <div *ngFor="let reponse of questionnaireSelectionne.questions[questionActuelle].reponses; let i = index">
+          <label>
+            <input type="radio"
+                   [name]="'qcu' + questionActuelle"
+                   [checked]="isReponseSelectionnee(questionActuelle, i)"
+                   (change)="onReponseQCUChange(i)">
+            {{ reponse.texte }}
+          </label>
+        </div>
+      </div>
+
+      <!-- VRAI/FAUX -->
+      <div *ngIf="questionnaireSelectionne.questions[questionActuelle].type === 'vrai_faux'">
+        <label>
+          <input type="radio" name="vf{{ questionActuelle }}" [checked]="reponsesEtudiant[questionActuelle].reponse === true" (change)="onReponseChange(true)">
+          Vrai
+        </label>
+        <label>
+          <input type="radio" name="vf{{ questionActuelle }}" [checked]="reponsesEtudiant[questionActuelle].reponse === false" (change)="onReponseChange(false)">
+          Faux
+        </label>
+      </div>
+
+      <!-- TEXTE LIBRE -->
+      <div *ngIf="questionnaireSelectionne.questions[questionActuelle].type === 'texte_libre'">
+        <textarea [(ngModel)]="reponsesEtudiant[questionActuelle].reponse" (ngModelChange)="onReponseChange($event)"></textarea>
+      </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="navigation">
+      <button (click)="questionPrecedente()" [disabled]="questionActuelle === 0">Précédente</button>
+      <button (click)="questionSuivante()" [disabled]="questionActuelle === questionnaireSelectionne.questions.length - 1">Suivante</button>
+      <button (click)="terminerTest()">Terminer le test</button>
+    </div>
+  </div>
+
+  <!-- TEST TERMINÉ -->
+  <div *ngIf="questionnaireSelectionne && testTermine">
+    <h3>Résultats</h3>
+    <p>Score : {{ score }} / {{ scoreTotal }} ({{ pourcentage }}%)</p>
+    <button (click)="recommencerTest()">Recommencer</button>
+    <button (click)="retourSelection()">Retour à la sélection</button>
+  </div>
+
+</div>

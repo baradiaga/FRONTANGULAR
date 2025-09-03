@@ -1,0 +1,67 @@
+/* passer-test.component.css */
+
+.test-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+p {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #34495e;
+}
+
+.question-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.question-card strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #2980b9;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  cursor: pointer;
+  color: #2c3e50;
+}
+
+button[type="submit"] {
+  display: block;
+  margin: 20px auto 0 auto;
+  padding: 10px 25px;
+  background-color: #2980b9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+  background-color: #1f618d;
+}

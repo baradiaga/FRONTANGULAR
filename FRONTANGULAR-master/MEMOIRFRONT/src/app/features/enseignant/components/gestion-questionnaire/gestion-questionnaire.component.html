@@ -1,0 +1,123 @@
+<div class="questionnaire-container">
+
+  <!-- Choix du mode -->
+  <label for="mode">Mode de création :</label>
+  <select id="mode" [(ngModel)]="modeCreation" (change)="changerMode($event)">
+    <option value="manuel">Manuel</option>
+    <option value="automatique">Automatique</option>
+  </select>
+
+  <!-- ===== MODE MANUEL ===== -->
+  <div *ngIf="modeCreation === 'manuel'">
+    <h3>Création manuelle</h3>
+
+    <!-- Titre -->
+    <label>Titre :</label>
+    <input type="text" [(ngModel)]="questionnaire.titre" />
+
+    <!-- Matière -->
+    <label>Matière :</label>
+    <select [(ngModel)]="questionnaire.matiere" (change)="onMatiereChangeManuel()">
+      <option value="">-- Choisir --</option>
+      <option *ngFor="let mat of matieres" [value]="mat">{{ mat }}</option>
+    </select>
+    <!-- Chapitre -->
+     <label>Chapitre:</label>
+    
+    <select [(ngModel)]="questionnaire.chapitre">
+  <option value="">-- Choisir chapitre --</option>
+  <option *ngFor="let chap of chapitresDisponibles" [value]="chap.id">{{ chap.titre }}</option>
+</select>
+
+
+    <!-- Durée -->
+    <label>Durée (minutes) :</label>
+    <input type="number" [(ngModel)]="questionnaire.duree" />
+
+    <!-- Description -->
+    <label>Description :</label>
+    <angular-editor [(ngModel)]="questionnaire.description" [config]="editorConfig"></angular-editor>
+
+    <!-- Questions -->
+    <div *ngFor="let q of questionnaire.questions; let i = index" class="question-card">
+      <label>Question {{ i + 1 }} :</label>
+      <input type="text" [(ngModel)]="q.enonce" placeholder="Énoncé de la question" />
+
+      <label>Type :</label>
+      <select [(ngModel)]="q.type" (change)="changerTypeQuestion(i)">
+        <option value="qcm">QCM</option>
+        <option value="qcu">QCU</option>
+        <option value="vrai_faux">Vrai/Faux</option>
+        <option value="texte_libre">Texte libre</option>
+      </select>
+
+      <label>Points :</label>
+      <input type="number" [(ngModel)]="q.points" min="1" />
+
+      <!-- Réponses (QCM / QCU) -->
+      <div *ngIf="q.reponses">
+        <div *ngFor="let r of q.reponses; let j = index">
+          <input type="text" [(ngModel)]="r.texte" placeholder="Texte de la réponse" />
+          <input type="checkbox" [(ngModel)]="r.correcte" (change)="marquerReponseCorrecte(i, j, q.type === 'qcu' ? 'unique' : 'multiple')" /> Correcte
+          <button type="button" (click)="supprimerReponse(i, j)">Supprimer</button>
+        </div>
+        <button type="button" (click)="ajouterReponse(i)">Ajouter une réponse</button>
+      </div>
+
+      <!-- Réponse Vrai/Faux -->
+      <div *ngIf="q.type === 'vrai_faux'">
+        <label>
+          <input type="radio" [(ngModel)]="q.reponseVraiFaux" [value]="true" /> Vrai
+        </label>
+        <label>
+          <input type="radio" [(ngModel)]="q.reponseVraiFaux" [value]="false" /> Faux
+        </label>
+      </div>
+
+      <!-- Explication -->
+      <label>Explication :</label>
+      <angular-editor [(ngModel)]="q.explication" [config]="editorConfig"></angular-editor>
+
+      <button type="button" (click)="supprimerQuestion(i)">Supprimer la question</button>
+    </div>
+
+    <button type="button" (click)="ajouterQuestion()">Ajouter une question</button>
+    <button type="button" (click)="sauvegarderQuestionnaire()">Sauvegarder le questionnaire</button>
+  </div>
+
+  <!-- ===== MODE AUTOMATIQUE ===== -->
+  <div *ngIf="modeCreation === 'automatique'">
+    <h3>Génération automatique</h3>
+
+    <label>Titre :</label>
+    <input type="text" [(ngModel)]="parametresGeneration.titre" />
+
+    <label>Matière :</label>
+    <select [(ngModel)]="parametresGeneration.matiere" (change)="onMatiereChangeAuto()">
+      <option value="">-- Choisir --</option>
+      <option *ngFor="let mat of matieres" [value]="mat">{{ mat }}</option>
+    </select>
+
+    <label>Chapitres :</label>
+    <div *ngFor="let chap of chapitresDisponibles">
+      <input type="checkbox" [checked]="parametresGeneration.chapitres.includes(chap.id)" (change)="toggleChapitre(chap.id)" />
+      {{ chap.titre }}
+    </div>
+
+    <label>Nombre de questions :</label>
+    <input type="number" [(ngModel)]="parametresGeneration.nombreQuestions" min="1" />
+
+    <button type="button" [disabled]="generationEnCours" (click)="genererQuestionnaire()">Générer</button>
+
+    <div *ngIf="questionnaireGenere">
+      <h4>Questionnaire généré :</h4>
+      <p><strong>Titre:</strong> {{ questionnaireGenere.titre }}</p>
+      <p><strong>Matière:</strong> {{ questionnaireGenere.matiere }}</p>
+      <p><strong>Nombre de questions:</strong> {{ questionnaireGenere.questions.length }}</p>
+      <button type="button" (click)="utiliserQuestionnaireGenere()">Utiliser ce questionnaire</button>
+    </div>
+  </div>
+
+
+
+</div>

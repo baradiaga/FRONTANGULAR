@@ -1,0 +1,61 @@
+<!-- <h2 class="text-2xl font-bold mb-4">Bienvenue {{ prenom }} 👋</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="p-4 bg-white rounded shadow">
+    <h3 class="text-lg font-semibold mb-2">Vos matières à reprendre</h3>
+    <p>Accédez à vos contenus à tout moment.</p>
+    <button class="mt-2 px-4 py-2 bg-blue-600 text-white rounded" routerLink="/matieres">Voir les matières</button>
+  </div>
+
+  <div class="p-4 bg-white rounded shadow">
+    <h3 class="text-lg font-semibold mb-2">Test de connaissance</h3>
+    <p>Commencez un test pour évaluer vos connaissances.</p>
+    <button class="mt-2 px-4 py-2 bg-green-600 text-white rounded" routerLink="/score">Faire un test</button>
+  </div>
+</div>    -->
+
+
+
+<div class="matieres-container">
+
+  <div class="search-container">
+  <input
+    type="text"
+    placeholder="Rechercher une matière..."
+     />
+
+  <ul>
+    <li *ngFor="let matiere of filteredMatieres">
+      {{ matiere.nom }}
+    </li>
+  </ul>
+</div>
+
+  <h2>Matières à Reprendre</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>UE</th>
+        <th>Ordre</th>
+        <th>EC</th>
+        <th>Coefficient</th>
+        <th>Syllabus</th>
+        <th>Statut</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let matiere of matieres">
+        <td>{{ matiere.nom }}</td>
+        <td>{{ matiere.ordre }}</td>
+        <td>{{ matiere.ec }}</td>
+        <td>{{ matiere.coefficient }}</td>
+   <td>
+  <a (routerLink)="['/matieres', matiere.slug]">Voir le syllabus</a>
+</td>
+        <td>{{ matiere.statut }}</td>
+        <td><button>Action</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
